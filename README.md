@@ -7,8 +7,9 @@ The project is currently alpha. While no breaking API changes are currently plan
 ## Table of Contents
 
  * [Overview](#overview)
+ * [Features](#features)
  * [Requirements](#requirements)
- * [Usage](#usage)    
+ * [Usage](#usage)
     * [Installation of the Operator](#install-the-operator)
     * [Deploy a sample Zookeeper Cluster](#deploy-a-sample-zookeeper-cluster)
     * [Deploy a sample ZooKeeper Cluster with Ephemeral Storage](#Deploy-a-sample-zookeeper-cluster-with-ephemeral-storage)
@@ -31,6 +32,24 @@ The project is currently alpha. While no breaking API changes are currently plan
 This operator runs a Zookeeper 3.9.3 cluster, and uses Zookeeper dynamic reconfiguration to handle node membership.
 
 The operator itself is built with the [Operator framework](https://github.com/operator-framework/operator-sdk).
+
+## Features
+
+The Zookeeper Operator provides the following key features:
+
+| Category | Features |
+|----------|----------|
+| **Cluster Management** | Create, scale (1-7 nodes), and delete Zookeeper clusters |
+| **Storage** | Persistent (PVC) and Ephemeral (EmptyDir) storage options |
+| **Upgrades** | Rolling updates with version tracking and status monitoring |
+| **Networking** | Client service, headless service, admin server with optional LoadBalancer |
+| **Configuration** | Full Zookeeper configuration (tickTime, initLimit, syncLimit, etc.) |
+| **Monitoring** | Prometheus metrics, configurable health probes |
+| **High Availability** | Pod anti-affinity, PodDisruptionBudget, operator leader election |
+| **Security** | RBAC, service accounts, pod security context, image pull secrets |
+| **Istio** | Service mesh compatibility with `quorumListenOnAllIPs` |
+
+For a comprehensive list of all features and configuration options, see the [Features Documentation](doc/FEATURES.md).
 
 ## Requirements
 
