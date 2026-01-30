@@ -10,6 +10,7 @@ This document provides a comprehensive overview of all features provided by the 
 - [Configuration Management](#configuration-management)
 - [Networking & Services](#networking--services)
 - [Upgrades & Rolling Updates](#upgrades--rolling-updates)
+- [Backup & Restore](#backup--restore)
 - [Monitoring & Health Checks](#monitoring--health-checks)
 - [Pod Configuration](#pod-configuration)
 - [Security](#security)
@@ -233,6 +234,63 @@ kubectl describe zk
 - `PodsReady`: All pods are ready
 - `Upgrading`: Upgrade in progress
 - `Error`: Error occurred (e.g., UpgradeFailed)
+
+---
+
+## Backup & Restore
+
+The operator provides backup and restore capabilities using S3-compatible storage.
+
+### Backup Features
+
+- **One-time Backup**: Trigger immediate backups on demand
+- **Scheduled Backup**: Configure cron-based scheduled backups
+- **S3 Storage**: Store backups in AWS S3 or S3-compatible storage (MinIO)
+- **Retention Policy**: Automatically manage backup retention
+- **Backup Verification**: SHA256 checksum verification
+
+```yaml
+apiVersion: zookeeper.pravega.io/v1beta1
+kind: ZookeeperBackup
+metadata:
+  name: zk-backup
+spec:
+  clusterName: zookeeper
+  schedule: "0 */6 * * *"  # Every 6 hours
+  storage:
+    type: s3
+    s3:
+      bucket: my-zookeeper-backups
+      region: us-west-2
+      secretRef:
+        name: s3-credentials
+  retention: 10
+```
+
+### Restore Features
+
+- **Point-in-time Restore**: Restore from any available backup
+- **Cross-cluster Restore**: Restore to a different cluster
+- **Latest Backup**: Automatically select the latest backup if not specified
+
+```yaml
+apiVersion: zookeeper.pravega.io/v1beta1
+kind: ZookeeperRestore
+metadata:
+  name: zk-restore
+spec:
+  clusterName: zookeeper
+  backupRef: zk-backup
+  storage:
+    type: s3
+    s3:
+      bucket: my-zookeeper-backups
+      region: us-west-2
+      secretRef:
+        name: s3-credentials
+```
+
+For detailed backup/restore documentation, see [Backup and Restore Guide](backup-restore.md).
 
 ---
 
@@ -516,3 +574,8 @@ spec:
 | **Config** | Custom containers | Supported |
 | **Config** | Resource limits | Supported |
 | **Istio** | Service mesh compatibility | Supported |
+| **Backup** | One-time backup to S3 | Supported |
+| **Backup** | Scheduled backups | Supported |
+| **Backup** | Retention policy | Supported |
+| **Restore** | Point-in-time restore | Supported |
+| **Restore** | Cross-cluster restore | Supported |

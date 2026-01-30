@@ -42,6 +42,7 @@ The Zookeeper Operator provides the following key features:
 | **Cluster Management** | Create, scale (1-7 nodes), and delete Zookeeper clusters |
 | **Storage** | Persistent (PVC) and Ephemeral (EmptyDir) storage options |
 | **Upgrades** | Rolling updates with version tracking and status monitoring |
+| **Backup & Restore** | Snapshot to S3 with scheduled backups and point-in-time restore |
 | **Networking** | Client service, headless service, admin server with optional LoadBalancer |
 | **Configuration** | Full Zookeeper configuration (tickTime, initLimit, syncLimit, etc.) |
 | **Monitoring** | Prometheus metrics, configurable health probes |
